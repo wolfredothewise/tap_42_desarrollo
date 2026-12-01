@@ -22,7 +22,19 @@ int	main(int argc, char **argv)
 	}
 	printf("World loaded! Spawn room: %s (%s)\n",
 		world->spawn_room->name, world->spawn_room->id);
+	int server_fd = init_server_socket(4242);
+	if (server_fd == -1)
+	{
+		destroy_world(world);
+		return 1;
+	}
+	if (init_multiple_client(server_fd) == -1)
+		{
+		destroy_world(world);
+		return 1;
+		}
+
 	destroy_world(world);
-	init_server_socket(4242);
-	// return (0);
+
+	return (0);
 }
