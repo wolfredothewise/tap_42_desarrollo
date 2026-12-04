@@ -106,4 +106,5 @@ t_quest *find_quest_by_id(t_quest *list, const char *id);
 
 
 
+
 #endif

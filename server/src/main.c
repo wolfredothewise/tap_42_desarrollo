@@ -28,7 +28,7 @@ int	main(int argc, char **argv)
 		destroy_world(world);
 		return 1;
 	}
-	if (run_server_loop(server_fd) == -1)
+	if (run_server_loop(server_fd, world) == -1)
 		{
 		destroy_world(world);
 		return 1;
