@@ -1,0 +1,11 @@
+*.o
+*.d
+server_bin
+cli_bin
+gui_bin
+gui_smoke
+gui_client/build/
+*.log
+.vscode/
+.idea/
+.DS_Store
