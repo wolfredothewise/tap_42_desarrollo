@@ -1,0 +1,228 @@
+{
+  "spawn_room": "loc.nexus_plaza",
+  "items": [
+    {
+      "id": "item.monolith_terminal",
+      "name": "Obsidian Monolith",
+      "description": "A towering basalt server monolith bolted into the floor, humming with encrypted telemetry.",
+      "obtainable": false
+    },
+    {
+      "id": "item.quantum_cipher",
+      "name": "Quantum Cipher Key",
+      "description": "A crystalline decryption module capable of unlocking Sector 42 archive partitions.",
+      "obtainable": true
+    },
+    {
+      "id": "item.plasma_cutter",
+      "name": "Plasma Cutter",
+      "description": "An industrial maintenance torch overclocked for close-quarters defense.",
+      "obtainable": true
+    },
+    {
+      "id": "item.nano_stim",
+      "name": "Nano Stim",
+      "description": "A pressurized canister of self-assembling medical nanobots.",
+      "obtainable": true
+    },
+    {
+      "id": "item.data_slate",
+      "name": "Encrypted Data Slate",
+      "description": "Logs detailing how Malakor hijacked the central mainframe core.",
+      "obtainable": true
+    },
+    {
+      "id": "item.root_token",
+      "name": "Architect Root Token",
+      "description": "Master cryptographic key granting administrative clearance across the catacombs.",
+      "obtainable": true
+    },
+    {
+      "id": "item.neural_crown",
+      "name": "Crown of the Sysadmin",
+      "description": "A ceremonial neural interface worn by the original guardians of Sector 42.",
+      "obtainable": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "npc.archivist",
+      "name": "Vesper",
+      "role": "quest",
+      "hp": 100,
+      "damage": 0,
+      "dialogue": "The ancient memory banks are sealed. Retrieve the Quantum Cipher Key from the Cryo Crypt to the west and I will grant you root clearance.",
+      "quest_id": "quest.decrypt_gate"
+    },
+    {
+      "id": "npc.warden",
+      "name": "Commander Vance",
+      "role": "quest",
+      "hp": 120,
+      "damage": 0,
+      "dialogue": "Malakor the Core Daemon has corrupted the Mainframe Sanctum to the deep south. Gear up at the Foundry first, then purge that rogue process.",
+      "quest_id": "quest.purge_daemon"
+    },
+    {
+      "id": "npc.broker",
+      "name": "ZeroCool",
+      "role": "dialogue",
+      "hp": 80,
+      "damage": 0,
+      "dialogue": "Word of advice, runner: never walk into the Sanctum empty-handed. Grab the Plasma Cutter in the Scrap Foundry if you want enough firepower to survive.",
+      "quest_id": null
+    },
+    {
+      "id": "npc.scrap_hound",
+      "name": "Scrap Hound",
+      "role": "enemy",
+      "hp": 45,
+      "damage": 12,
+      "dialogue": "A quadruped security drone snarls with sparking hydraulic jaws.",
+      "quest_id": null
+    },
+    {
+      "id": "npc.dread_daemon",
+      "name": "Malakor",
+      "role": "enemy",
+      "hp": 90,
+      "damage": 22,
+      "dialogue": "INTRUDER DETECTED. YOUR SESSION WILL BE TERMINATED.",
+      "quest_id": null
+    }
+  ],
+  "quests": [
+    {
+      "id": "quest.decrypt_gate",
+      "description": "Recover the Quantum Cipher Key from the Frozen Tape Vault and return to Vesper.",
+      "type": "fetch",
+      "target_id": "item.quantum_cipher",
+      "count": 1,
+      "reward_item_id": "item.root_token"
+    },
+    {
+      "id": "quest.purge_daemon",
+      "description": "Defeat Malakor the Core Daemon inside the Mainframe Sanctum and report back to Commander Vance.",
+      "type": "kill",
+      "target_id": "npc.dread_daemon",
+      "count": 1,
+      "reward_item_id": "item.neural_crown"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "loc.nexus_plaza",
+      "name": "Nexus Plaza",
+      "description": "The central hub of Sector 42. Neon conduits pulse beneath cracked glass tiles while an Obsidian Monolith hums at the center.",
+      "exits": {
+        "north": "loc.archive_hall",
+        "east": "loc.black_market",
+        "south": "loc.rust_foundry"
+      },
+      "items": ["item.monolith_terminal"],
+      "npcs": []
+    },
+    {
+      "id": "loc.archive_hall",
+      "name": "Shattered Archive",
+      "description": "Rows of monolithic tape drives stretch into the shadows. Optical fibers dangle like vines from the ceiling.",
+      "exits": {
+        "south": "loc.nexus_plaza",
+        "east": "loc.relay_bridge",
+        "west": "loc.cryo_crypt"
+      },
+      "items": [],
+      "npcs": ["npc.archivist"]
+    },
+    {
+      "id": "loc.cryo_crypt",
+      "name": "Frozen Tape Vault",
+      "description": "Sub-zero mist rolls across frost-covered storage racks preserving pre-collapse kernel backups.",
+      "exits": {
+        "east": "loc.archive_hall"
+      },
+      "items": ["item.quantum_cipher"],
+      "npcs": []
+    },
+    {
+      "id": "loc.relay_bridge",
+      "name": "Fiber-Optic Bridge",
+      "description": "A suspended steel walkway spanning a bottomless cooling chasm, lit by thousands of blinking status LEDs.",
+      "exits": {
+        "west": "loc.archive_hall",
+        "south": "loc.black_market",
+        "east": "loc.cooling_tunnels"
+      },
+      "items": [],
+      "npcs": ["npc.warden"]
+    },
+    {
+      "id": "loc.black_market",
+      "name": "Neon Under-Market",
+      "description": "Makeshift stalls built from salvaged server racks glow under violet lamps where rogue runners trade contraband.",
+      "exits": {
+        "west": "loc.nexus_plaza",
+        "north": "loc.relay_bridge",
+        "south": "loc.bio_greenhouse"
+      },
+      "items": [],
+      "npcs": ["npc.broker"]
+    },
+    {
+      "id": "loc.rust_foundry",
+      "name": "Scrap Foundry",
+      "description": "Automated robotic arms weld chassis plates beside smelting vats fed by decommissioned mainframes.",
+      "exits": {
+        "north": "loc.nexus_plaza",
+        "east": "loc.bio_greenhouse"
+      },
+      "items": ["item.plasma_cutter"],
+      "npcs": []
+    },
+    {
+      "id": "loc.bio_greenhouse",
+      "name": "Hydroponic Oxygen Bay",
+      "description": "Bioluminescent algae tanks and synthetic ferns recycle the stale air of the lower levels.",
+      "exits": {
+        "west": "loc.rust_foundry",
+        "north": "loc.black_market",
+        "east": "loc.cooling_tunnels"
+      },
+      "items": ["item.nano_stim"],
+      "npcs": []
+    },
+    {
+      "id": "loc.cooling_tunnels",
+      "name": "Liquid Nitrogen Conduits",
+      "description": "Frost-coated pipes carry coolant toward the core. Warning strobes flash near the heavy blast doors to the south.",
+      "exits": {
+        "west": "loc.bio_greenhouse",
+        "north": "loc.relay_bridge",
+        "south": "loc.core_sanctum"
+      },
+      "items": [],
+      "npcs": ["npc.scrap_hound"]
+    },
+    {
+      "id": "loc.core_sanctum",
+      "name": "Mainframe Sanctum",
+      "description": "The heart of Sector 42. Crimson code cascades across holographic pillars surrounding the corrupted AI core.",
+      "exits": {
+        "north": "loc.cooling_tunnels",
+        "east": "loc.overlook_deck"
+      },
+      "items": [],
+      "npcs": ["npc.dread_daemon"]
+    },
+    {
+      "id": "loc.overlook_deck",
+      "name": "Observation Spire",
+      "description": "A quiet glass gallery overlooking the entire subterranean reactor grid.",
+      "exits": {
+        "west": "loc.core_sanctum"
+      },
+      "items": ["item.data_slate"],
+      "npcs": []
+    }
+  ]
+}

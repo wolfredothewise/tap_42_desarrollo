@@ -18,7 +18,7 @@ static int clean_fds(struct pollfd *pfds, int fd_count, t_player **list_players)
 static int add_new_client(struct pollfd **pfds, int new_fd, int *fd_count, int *fd_size);
 static void remove_client(struct pollfd pfds[], int i, int *fd_count);
 static int handle_error_server(char *perror_msg, int fd_to_close, char *printf_msg);
-static int accept_and_add_event(int server_fd, struct pollfd **pfds, int *fd_count, int *fd_size);
+static int accept_and_add_event(int server_fd, struct pollfd **pfds, int *fd_count, int *fd_size, char *ip_out);
 static int recv_and_send(struct pollfd *pfds, int *i, char *buffer,int *fd_count, int *active_fd, t_player **list_players, t_world *world);
 
 static int capture_errors(struct pollfd *pfds, int *i, int *fd_count, int *active_fd, int server_fd, t_player **list_players);
@@ -104,20 +104,26 @@ static int handle_error_server(char *perror_msg, int fd_to_close, char *printf_m
     return -1;
 }
 
-static int accept_and_add_event(int server_fd, struct pollfd **pfds, int *fd_count, int *fd_size)
+static int	accept_and_add_event(int server_fd, struct pollfd **pfds,
+		int *fd_count, int *fd_size, char *ip_out)
 {
-    struct sockaddr_in client_addr;
-    socklen_t addr_len = sizeof(client_addr);
-    int new_fd = accept(server_fd, (struct sockaddr *)&client_addr, &addr_len);
-    if (new_fd == -1)
-    {
-        perror("Error connecting new client");
-        return -1;
-    }
-    if (add_new_client(pfds, new_fd, fd_count, fd_size) == -1)
-        return (handle_error_server("Client not connected", new_fd, NULL));
-    printf("New client connected (socket %d)\n", new_fd);
-    return new_fd;
+	struct sockaddr_in	client_addr;
+	socklen_t			addr_len;
+	int					new_fd;
+
+	addr_len = sizeof(client_addr);
+	new_fd = accept(server_fd, (struct sockaddr *)&client_addr, &addr_len);
+	if (new_fd == -1)
+	{
+		log_event("ERROR", "ACCEPT_FAILED", NULL, NULL, strerror(errno));
+		return (-1);
+	}
+	if (!inet_ntop(AF_INET, &client_addr.sin_addr, ip_out, INET_ADDRSTRLEN))
+		snprintf(ip_out, INET_ADDRSTRLEN, "unknown");
+	check_rapid_connections(ip_out);
+	if (add_new_client(pfds, new_fd, fd_count, fd_size) == -1)
+		return (handle_error_server("Client not connected", new_fd, NULL));
+	return (new_fd);
 }
 
 static int recv_and_send(struct pollfd *pfds, int *i, char *buffer,int *fd_count, int *active_fd, t_player **list_players, t_world *world)
@@ -240,19 +246,22 @@ int run_server_loop(int server_fd, t_world *world)
             if(pfds[i].revents & (POLLIN | POLLHUP)) // Verificar si hay datos listos para leer o cierre de conexión 
             {
                 //Caso A: new event in socket (server)-> new connection
-                if(pfds[i].fd == server_fd)
-                {
-                    int new_fd = accept_and_add_event(server_fd, &pfds, &fd_count, &fd_size);
-                    if (new_fd == -1)
-                        continue;
+                if (pfds[i].fd == server_fd)
+				{
+					char	client_ip[INET_ADDRSTRLEN];
+					int		new_fd;
 
-                    if(accept_client(new_fd, world, list_players) == -1)
-                    {   
-                        remove_client(pfds, fd_count - 1, &fd_count);
-                        close(new_fd);
-                        continue;
-                    }
-                }
+					new_fd = accept_and_add_event(server_fd, &pfds,
+							&fd_count, &fd_size, client_ip);
+					if (new_fd == -1)
+						continue ;
+					if (accept_client(new_fd, client_ip, world, list_players) == -1)
+					{
+						remove_client(pfds, fd_count - 1, &fd_count);
+						close(new_fd);
+						continue ;
+					}
+				}
                 else //event in a socket (client)-> receive message or desconnection
                 {
                     if (recv_and_send(pfds, &i, buffer, &fd_count, &active_fd, list_players, world) == -1)

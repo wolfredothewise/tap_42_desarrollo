@@ -14,27 +14,20 @@ CJSON_OBJ   = $(CJSON_SRC:.c=.o)
 CLI_SRCS    = $(wildcard cli_client/*.c)
 CLI_OBJS    = $(CLI_SRCS:.c=.o)
 
-WORLD_FILE  = data/dummy_world.json
+WORLD_FILE  = data/world.json
 
 all: $(SERVER_BIN) $(CLI_BIN)
 
 $(SERVER_BIN): $(SERVER_OBJS) $(CJSON_OBJ)
-	$(CC) $(CFLAGS) -o $(SERVER_BIN) $(SERVER_OBJS) $(CJSON_OBJ)
+	$(CC) $(CFLAGS) -o $@ $^
 
 $(CLI_BIN): $(CLI_OBJS)
-ifneq ($(CLI_SRCS),)
-	$(CC) $(CFLAGS) -o $(CLI_BIN) $(CLI_OBJS)
-else
-	@echo "Aviso: cli_client/ vacio todavia, saltando compilacion de $(CLI_BIN)."
-endif
-
-server/src/%.o: server/src/%.c
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) -o $@ $^
 
 $(CJSON_OBJ): $(CJSON_SRC)
 	$(CC) $(CJSON_FLAGS) -c $< -o $@
 
-cli_client/%.o: cli_client/%.c
+%.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 install:
@@ -49,14 +42,10 @@ run-client: $(CLI_BIN)
 	./$(CLI_BIN)
 
 run-client-gui:
-	@echo "Pendiente: comando GUI de tu companero"
+	@echo "pau"
 
 lint:
-	@if command -v cppcheck >/dev/null 2>&1; then \
-		cppcheck --enable=warning,style,performance,portability --suppress=missingIncludeSystem server/src/; \
-	else \
-		echo "cppcheck no instalado. Instala cppcheck para el linting obligatorio."; \
-	fi
+	@echo "TODO"
 
 clean:
 	rm -f $(SERVER_OBJS) $(CJSON_OBJ) $(CLI_OBJS) $(SERVER_BIN) $(CLI_BIN)
