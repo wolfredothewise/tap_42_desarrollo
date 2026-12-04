@@ -1,3 +1,10 @@
+/**
+ * @file handlers.cpp
+ * @brief Handlers de #MainWindow que interpretan las respuestas `OK`/`ERR` y
+ *        los eventos `EVT` del servidor y actualizan la interfaz en
+ *        consecuencia (habitación, inventario, quests, chat, combate, grupo).
+ */
+
 #include <QComboBox>
 #include <QGridLayout>
 #include <QJsonArray>
@@ -23,6 +30,16 @@ const char *const colCombat = "#e08a5a";
 const char *const colChat = "#6cc6e0";
 const char *const colQuest = "#e6c84f";
 
+/**
+ * @brief Normaliza una lista JSON de entradas (items o NPCs) a IDs.
+ *
+ * Acepta tanto cadenas sueltas como objetos `{ "id": ..., "name": ... }`. Si
+ * se pasa @p names, los nombres encontrados se añaden al mapa para cachearlos.
+ *
+ * @param v Valor JSON (se espera un array).
+ * @param names Mapa opcional donde acumular `id → nombre`.
+ * @return Lista de identificadores en el mismo orden que el array original.
+ */
 QStringList readEntries(const QJsonValue &v, QHash<QString, QString> *names)
 {
     QStringList ids;
@@ -46,6 +63,11 @@ QStringList readEntries(const QJsonValue &v, QHash<QString, QString> *names)
     return ids;
 }
 
+/**
+ * @brief Fusiona un objeto JSON `{id: nombre}` en el mapa de nombres.
+ * @param v Valor JSON (se espera un objeto).
+ * @param names Mapa destino.
+ */
 void mergeNames(const QJsonValue &v, QHash<QString, QString> *names)
 {
     const QJsonObject obj = v.toObject();
@@ -54,6 +76,14 @@ void mergeNames(const QJsonValue &v, QHash<QString, QString> *names)
         names->insert(it.key(), it.value().toString());
 }
 
+/**
+ * @brief Extrae la lista de nombres de jugadores de un array JSON.
+ *
+ * Admite tanto cadenas como objetos con la clave `name`.
+ *
+ * @param v Valor JSON (array).
+ * @return Lista de nombres de jugador.
+ */
 QStringList readPlayers(const QJsonValue &v)
 {
     QStringList out;
@@ -68,6 +98,11 @@ QStringList readPlayers(const QJsonValue &v)
     return out;
 }
 
+/**
+ * @brief Capitaliza la primera letra de una cadena.
+ * @param s Cadena de entrada (se devuelve por valor).
+ * @return Cadena con la primera letra en mayúscula.
+ */
 QString capitalized(QString s)
 {
     if (!s.isEmpty())

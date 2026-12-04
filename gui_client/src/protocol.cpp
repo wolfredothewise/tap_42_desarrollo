@@ -1,3 +1,10 @@
+/**
+ * @file protocol.cpp
+ * @brief Implementación de los parsers del protocolo TAP:
+ *        interpretación de líneas `OK`/`ERR`/`EVT`, extracción del primer
+ *        token, humanización de IDs y utilidades de JSON y `clave=valor`.
+ */
+
 #include "protocol.hpp"
 
 #include <QJsonParseError>

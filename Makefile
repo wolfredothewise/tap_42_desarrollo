@@ -116,7 +116,7 @@ run-client-gui: $(GUI_BIN)
 lint:
 	@which cppcheck > /dev/null || \
 		{ echo "cppcheck not installed: make install"; exit 1; }
-	cppcheck --enable=warning,style,performance,portability \
+	cppcheck --enable=warning,style,performance,portability --check-level=exhaustive \
 		--suppress=missingIncludeSystem --suppress=constParameterPointer \
 		--suppress=constVariablePointer --suppress=constParameter \
 		--suppress=unusedFunction --suppress=variableScope --inline-suppr \

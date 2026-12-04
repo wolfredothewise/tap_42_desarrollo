@@ -1,3 +1,11 @@
+/**
+ * @file main.cpp
+ * @brief Punto de entrada del cliente TAP: crea QApplication, aplica el tema
+ *        oscuro estilo Fusion y muestra #MainWindow, conectando
+ *        automáticamente si se pasan host/puerto/usuario por línea de
+ *        comandos.
+ */
+
 #include <QApplication>
 #include <QColor>
 #include <QPalette>
@@ -6,6 +14,14 @@
 
 #include "mainwindow.hpp"
 
+/**
+ * @brief Aplica el tema oscuro de la aplicación.
+ *
+ * Configura el estilo `Fusion` y una QPalette con colores oscuros usados en
+ * toda la interfaz.
+ *
+ * @param app Instancia de QApplication a configurar.
+ */
 static void applyTheme(QApplication &app)
 {
     QPalette p;

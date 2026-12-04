@@ -1,3 +1,10 @@
+/**
+ * @file connection.cpp
+ * @brief Implementación de #TapConnection: gestión del socket TCP, buffering
+ *        de líneas entrantes, encolado FIFO de peticiones pendientes y
+ *        emparejamiento de respuestas con su petición original.
+ */
+
 #include "connection.hpp"
 
 namespace

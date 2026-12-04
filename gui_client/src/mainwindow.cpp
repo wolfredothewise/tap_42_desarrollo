@@ -1,3 +1,9 @@
+/**
+ * @file mainwindow.cpp
+ * @brief Construcción de la interfaz (paneles izquierdo, central y derecho,
+ *        toolbar y menú) y lógica de estado general de #MainWindow.
+ */
+
 #include "mainwindow.hpp"
 
 #include <QAction>
@@ -34,6 +40,11 @@ const char *const colGood = "#7fd18b";
 const char *const colWarn = "#e0b050";
 const char *const colBad = "#e06c6c";
 
+/**
+ * @brief Crea un QTextBrowser de sólo lectura con fuente monoespaciada.
+ * @param name `objectName` del widget.
+ * @return Vista configurada y lista para usarse.
+ */
 QTextBrowser *makeView(const QString &name)
 {
     auto *view = new QTextBrowser;
@@ -44,6 +55,12 @@ QTextBrowser *makeView(const QString &name)
     return view;
 }
 
+/**
+ * @brief Crea un QListWidget con `objectName` y altura máxima opcional.
+ * @param name `objectName` del widget.
+ * @param maxHeight Altura máxima en píxeles (0 = sin límite).
+ * @return Lista configurada.
+ */
 QListWidget *makeList(const QString &name, int maxHeight = 0)
 {
     auto *list = new QListWidget;
