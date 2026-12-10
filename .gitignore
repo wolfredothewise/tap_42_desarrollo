@@ -9,3 +9,4 @@ gui_client/build/
 .vscode/
 .idea/
 .DS_Store
+.tap_env

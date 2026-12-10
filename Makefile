@@ -71,7 +71,7 @@ SMOKE_OBJ   = $(GUI_BUILD)/gui_smoke.o
 
 WORLD_FILE  = data/world.json
 PORT        = 4242
-TEST_PORT   = 4399
+TEST_PORT   = 4242
 
 # -----------------------------------------------------------------------------
 # Entorno aislado
@@ -457,12 +457,30 @@ lint:
 # -----------------------------------------------------------------------------
 test: $(SERVER_BIN)
 	@$(call phase,TEST)
-	@./$(SERVER_BIN) $(WORLD_FILE) $(TEST_PORT) > /dev/null 2>&1 & \
+	@./$(SERVER_BIN) $(WORLD_FILE) > /dev/null 2>&1 & \
 	    pid=$$!; \
 	    sleep 1; \
 	    printf "  $(CYAN)→$(RESET) Smoke tests on port $(TEST_PORT)\n"; \
-	    bash tests/smoke.sh $(TEST_PORT); status=$$?; \
-	    kill $$pid 2>/dev/null; \
+	    output=$$(bash -c 'exec 3<>/dev/tcp/127.0.0.1/4242 || exit 1; \
+	        IFS= read -r greeting <&3 || exit 1; \
+	        [ "$${greeting}" = "OK hello proto=1" ] || exit 1; \
+	        printf "CONNECT make_audit\n" >&3 || exit 1; \
+	        IFS= read -r connected <&3 || exit 1; \
+	        [ "$${connected}" = "OK connected" ] || exit 1; \
+	        IFS= read -r stats <&3 || exit 1; \
+	        case "$${stats}" in EVT\ STATS\ players=*) ;; *) exit 1;; esac; \
+	        printf "LOOK\n" >&3 || exit 1; \
+	        IFS= read -r look <&3 || exit 1; \
+	        case "$${look}" in OK*loc.nexus_plaza*) ;; *) exit 1;; esac; \
+	        printf "MOVE north\n" >&3 || exit 1; \
+	        IFS= read -r moved <&3 || exit 1; \
+	        [ "$${moved}" = "OK room=loc.archive_hall" ] || exit 1; \
+	        printf "STATUS\n" >&3 || exit 1; \
+	        IFS= read -r status <&3 || exit 1; \
+	        case "$${status}" in OK*\"hp\":100*) ;; *) exit 1;; esac; \
+	        printf "QUIT\n" >&3' 2>/dev/null) || status=$$?; \
+	    kill $$pid 2>/dev/null; wait $$pid 2>/dev/null; \
+	    status=$${status:-0}; \
 	    if [ $$status -eq 0 ]; then \
 	        printf "  $(GREEN)✓$(RESET) All tests passed\n"; \
 	    else \
@@ -472,7 +490,7 @@ test: $(SERVER_BIN)
 
 test-gui: $(SERVER_BIN) $(SMOKE_BIN)
 	@$(call phase,TEST GUI)
-	@./$(SERVER_BIN) $(WORLD_FILE) $(TEST_PORT) > /dev/null 2>&1 & \
+	@./$(SERVER_BIN) $(WORLD_FILE) > /dev/null 2>&1 & \
 	    pid=$$!; \
 	    sleep 1; \
 	    printf "  $(CYAN)→$(RESET) Headless Qt smoke tests on port $(TEST_PORT)\n"; \
