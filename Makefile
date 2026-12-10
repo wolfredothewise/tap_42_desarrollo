@@ -417,7 +417,7 @@ env-clean:
 run-server: $(SERVER_BIN)
 	@$(call phase,RUN SERVER)
 	@$(call step,$(SERVER_BIN) $(WORLD_FILE) :$(PORT))
-	@./$(SERVER_BIN) $(WORLD_FILE) $(PORT)
+	@./$(SERVER_BIN) $(WORLD_FILE)
 
 run-client: $(CLI_BIN)
 	@$(call phase,RUN CLIENT)
